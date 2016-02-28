@@ -274,3 +274,60 @@ s = Rs.plot(vv, Dp, Jbn) do |a, b|
 	printf "% .2f % .7f % .7f\n", a, b[0], b[1]
 end
 ```
+### Example 11.
+```
+require 'pspline'
+include PSPLINE
+n = 8
+j = 3
+s = 3
+puts "# Parametric Riesenfeld interpolation （Closed curve）"
+X = [0, 1, 2, 3, 4, 5, 6, 7, 8]
+Y = [ [ 4.0, 0.0],[ 3.0, 3.0],[ 0.0, 4.0],[-3.0, 3.0],
+	  [-4.0, 0.0],[-3.0,-3.0],[ 0.0,-4.0],[ 3.0,-3.0] ]
+Jbn = ARGV[0].to_i
+Dp = 10
+Sp = Pspline.new(Y, [X], [n], [j], [s])
+Y.each do |p|
+	printf "% f, % f\n", p[0], p[1]	
+end
+printf "# value of interpolation points, Dp = %d", Dp
+if Jbn == 0
+	print "\n"
+else
+	printf ", Jbn = %d\n", Jbn
+end
+vv = [X]
+s = Sp.plot(vv, Dp, [Jbn]) do |a, b|
+	printf "% .2f, <% .7f, % .7f>\n", a[0], b[0], b[1]
+end
+```
+### Example 12.
+```
+require 'pspline'
+include PSPLINE
+puts "# Parametric Riesenfeld interpolation （Closed curve）"
+n = 8
+j = 3
+s = 3
+XY = [ [0, 4.0, 0.0],[1, 3.0, 3.0],[2, 0.0, 4.0],[3,-3.0, 3.0],
+	   [4,-4.0, 0.0],[5,-3.0,-3.0],[6, 0.0,-4.0],[7, 3.0,-3.0],
+	   [8, 4.0, 0.0] ]
+Jbn = ARGV[0].to_i
+Dp = 10
+Sp = Bspline.new(XY, n, j, s)
+vv = []
+XY.each do |p|
+	printf "% f, % f\n", p[1], p[2]
+	vv.push p[0]
+end
+printf "# value of interpolation points, Dp = %d", Dp
+if Jbn == 0
+	print "\n"
+else
+	printf ", Jbn = %d\n", Jbn
+end
+s = Sp.plot(vv, Dp, Jbn) do |a, b|
+	printf "% .2f % .7f % .7f\n", a, b[0], b[1]
+end
+```
