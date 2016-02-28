@@ -171,7 +171,7 @@ end
 ```
 require 'pspline'
 include PSPLINE
-puts "# parametric period interpolation (Closed curve interpolation)"
+puts "# parametric period interpolation (Closed curve)"
 X = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 Y = [ [ 1.0, 0.0],[ 0.707107, 0.707107],[ 0.0, 1.0],[-0.707107, 0.707107],
 	  [-1.0, 0.0],[-0.707107,-0.707107],[ 0.0,-1.0],[ 0.707107,-0.707107] ]
@@ -196,7 +196,7 @@ end
 ```
 require 'pspline'
 include PSPLINE
-puts "# Parametric period interpolation (Closed curve interpolation)"
+puts "# Parametric period interpolation (Closed curve)"
 XY = [ [0, 1.0, 0.0],[1, 0.707107, 0.707107],[2, 0.0, 1.0],[3,-0.707107, 0.707107],
 	   [4,-1.0, 0.0],[5,-0.707107,-0.707107],[6, 0.0,-1.0],[7, 0.707107,-0.707107],
 	   [8, 1.0, 0.0] ]
@@ -281,7 +281,7 @@ include PSPLINE
 n = 8
 j = 3
 s = 3
-puts "# Parametric Riesenfeld interpolation （Closed curve）"
+puts "# Parametric Riesenfeld interpolation (Closed curve)"
 X = [0, 1, 2, 3, 4, 5, 6, 7, 8]
 Y = [ [ 4.0, 0.0],[ 3.0, 3.0],[ 0.0, 4.0],[-3.0, 3.0],
 	  [-4.0, 0.0],[-3.0,-3.0],[ 0.0,-4.0],[ 3.0,-3.0] ]
@@ -306,7 +306,7 @@ end
 ```
 require 'pspline'
 include PSPLINE
-puts "# Parametric Riesenfeld interpolation （Closed curve）"
+puts "# Parametric Riesenfeld interpolation (Closed curve)"
 n = 8
 j = 3
 s = 3
@@ -329,5 +329,43 @@ else
 end
 s = Sp.plot(vv, Dp, Jbn) do |a, b|
 	printf "% .2f % .7f % .7f\n", a, b[0], b[1]
+end
+```
+### Example 13.
+```
+require 'pspline'
+include PSPLINE
+nn = [5, 3]
+jj = [3, 2]
+ss = [0, 0]
+puts "# 2 variable 3 dimension parametric spline interpolation"
+S = [0, 1, 2, 3, 4]
+T = [0, 1, 2]
+XYZ = [ [[ 2.0,-1.0,-2.0], [ 2.0,-2.0,-1.0], [ 2.0,-2.0,-3.0]],
+		[[ 1.0, 0.0,-1.0], [ 1.0,-1.0, 0.0], [ 1.0,-1.0,-2.0]],
+		[[ 0.0, 2.0, 0.0], [ 0.0, 0.0, 2.0], [ 0.0, 0.0,-2.0]],
+		[[-1.0, 2.0, 1.0], [-1.0, 1.0, 2.0], [-1.0, 1.0, 0.0]],
+		[[-2.0, 3.0, 2.0], [-2.0, 2.0, 3.0], [-2.0, 2.0, 1.0]] ]
+Jbn = ARGV[0].to_i
+Dp = 10
+Ps = Pspline.new(XYZ, [S, T], nn, jj, ss)
+for i in 0..4
+	for j in 0..2
+		printf "%d,%d", S[i], T[j]
+		u = XYZ[i][j]
+		printf " <% .1f % .1f % .1f>\n", u[0], u[1], u[2]
+	end
+end
+printf "# value of interpolation points, Dp = %d", Dp
+if Jbn == 0
+	print "\n"
+else
+	printf ", Jbn = %d\n", Jbn
+end
+vv = [S, T]
+N = Ps.plot(vv, Dp, [Jbn,0]) do |a, b|
+	if (a[0] == 0.1)
+		printf "% .2f % .2f % f % f % f\n", a[0], a[1], b[0], b[1], b[2]
+	end
 end
 ```
