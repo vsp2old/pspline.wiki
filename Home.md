@@ -95,6 +95,7 @@ See Example 4.
 
 ## 3.5 One variable M dimension parametric interpolation
 PSPLINE::Pspline.new([*ylist*],[*xlist*],[*n*],[*j*],[0])   
+
 - *ylist*   
 [*y1*,...,_ym_],...,[*yn*,...,_yn+m-1_]   
 - *xlist*   
@@ -105,7 +106,10 @@ number of data points
 - _j_   
 degree of the polynominal   
 
+See Example 5.   
+
 PSPLINE::Bspline.new([_xylist_], _n_, _j_)   
+
 - _xylist_   
 [_x1_, _y1_,...,_ym_],...,[_xn_, _yn_,...,_yn+m-1_]   
 Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.   
@@ -113,6 +117,8 @@ Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.
 number of data points   
 - _j_   
 degree of the polynominal   
+
+See Example 6.   
 
 ## 3.6 One variable M dimension parametric period interpolation
 PSPLINE::Pspline.new([_ylist_],[_xlist_],[_n_],[_j_],[1])   
