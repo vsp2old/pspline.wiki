@@ -235,6 +235,7 @@ See Example 14.
 
 ## 3.11 N variable M dimension Riesenfeld interpolation
 PSPLINE::Pspline.new([_xyzlist_],[_stulist_],[_n1_,...,_nn_],[_j1_,...,_jn_],[2,...,2])   
+
 - _xyzlist_   
 [...[_x1_,_y1_,...,_z1_],...],...   
 _n1_ x ... x _nn_ multidimensional array   
@@ -245,6 +246,8 @@ Note) _s1_<,...,<_sn1_ _t1_<,...,<_tn2_ ... _u1_<,...,<_unn_ must be ascending o
 numerical list of data points   
 - _j1_,...,_jn_   
 list of degrees of the polynominal   
+
+See Example 15.   
 
 ## 3.12 N variable M dimension Riesenfeld period interpolation
 PSPLINE::Pspline.new([_xyzlist_],[_stulist_],[_n1_,...,_nn_],[_j1_,...,_jn_],[3,...,2])   
