@@ -251,6 +251,7 @@ See Example 15.
 
 ## 3.12 N variable M dimension Riesenfeld period interpolation
 PSPLINE::Pspline.new([_xyzlist_],[_stulist_],[_n1_,...,_nn_],[_j1_,...,_jn_],[3,...,2])   
+
 - _xyzlist_   
 [...[_x1_,_y1_,...,_z1_],...],...   
 _n1_ x ... x _nn_ multidimensional array   
@@ -266,7 +267,7 @@ list of degrees of the polynominal
 	self[x]	#=> y
 	self[x1,...,xi] #=> [y1,...yi]
 	
-See example/*.rb
+See Examples.
 
 ## Development
 
@@ -275,6 +276,9 @@ After checking out the repo, run `bin/setup` to install dependencies. You can al
 To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
 
 ## Contributing
-
 Bug reports and pull requests are welcome on GitHub at https://github.com/vsp2old/pspline.
+
+## Author
+Shinji Hayashi (vsp2old) mailto:yatcho@hotmail.co.jp
+
 
