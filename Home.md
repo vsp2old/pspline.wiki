@@ -44,7 +44,8 @@ Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.
 number of data points   
 - *j*   
 degree of the polynominal   
-
+___
+See Example 1.
 ## 3.2 Interpolation with boundary condition by additional data points
 PSPLINE::Bspline.new([*plist*,*clist*], *n*, *j*)   
 - *plist*   
@@ -56,7 +57,8 @@ Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.
 number of data points   
 - *j*   
 degree of the polynominal   
-
+___
+See Example 2.
 ## 3.3 Interpolation with boundary condition by differential value
 PSPLINE::Bspline.new([*plist*,*clist*], *n*, *j*, *dlist*)
 - *plist*   
