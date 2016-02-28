@@ -82,6 +82,7 @@ See Example 3.
 
 ## 3.4 Interpolation with period boundary condition
 PSPLINE::Bspline.new([*plist*], *n*, *j*, 1)   
+
 - *plist*   
 [*x0,y0*],...,[*xn,yn*]   
 Note) _x0_<,...,<_xi_<,...,<_xn_ must be ascending order and _yn_ = _y0_   
@@ -89,6 +90,8 @@ Note) _x0_<,...,<_xi_<,...,<_xn_ must be ascending order and _yn_ = _y0_
 number of data points   
 - *j*   
 degree of the polynominal   
+
+See Example 4.   
 
 ## 3.5 One variable M dimension parametric interpolation
 PSPLINE::Pspline.new([*ylist*],[*xlist*],[*n*],[*j*],[0])   
