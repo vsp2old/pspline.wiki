@@ -149,6 +149,7 @@ See Example 8.
 
 ## 3.7 One variable M dimension Riesenfeld interpolation
 PSPLINE::Pspline.new([_ylist_],[_xlist_],[_n_],[_j_],[2])   
+
 - _ylist_   
 [_y1_,...,_ym_],...,[_yn_,...,_yn+m-1_]   
 - _xlist_   
@@ -159,7 +160,10 @@ number of data points
 - _j_   
 degree of thepolynominal   
 
+See Example 9.   
+
 PSPLINE::Bspline.new([_xylist_], _n_, _j_, 2)   
+
 - _xylist_   
 [_x1_, _y1_,...,_ym_],...,[_xn_, _yn_,...,_yn+m-1_]   
 Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.   
@@ -167,6 +171,8 @@ Note) _x1_<,...,<_xi_<,...,<_xn_ must be ascending order.
 number of data points   
 - _j_   
 degree of the polynominal   
+
+See Example 10.   
 
 ## 3.8 One variable M dimension Riesenfeld period interpolation
 PSPLINE::Pspline.new([_ylist_],[_xlist_],[_n_],[_j_],[3])   
