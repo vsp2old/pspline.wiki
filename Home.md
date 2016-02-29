@@ -267,7 +267,46 @@ list of degrees of the polynominal
 	self[x]	#=> y
 	self[x1,...,xi] #=> [y1,...yi]
 	
-See Examples.
+See Examples.   
+
+# 5. Application
+## 5.1 Complex Fourier transform
+FFT(Fast Fourier Transform) is a discrete periodic function. Therefore I interpolate it.
+Class PSPLINE::Cfft has a result of complex FFT, and makes a PSPLINE::Bspline object.   
+
+FFT = PSPLINE::Cfft.new([_plist_])
+
+- _plist_   
+[_x1,y1_],...,[_xN,yN_]   
+Array with a real and an imaginary part yields a complex number.   
+
+Bobject = FFT.spline(_j_)
+
+- _j_   
+Degree of the polynominal.(_j_ = 2m-1)   
+
+Bobject is a 1 variable 2 dimension period function, it refers interpolation of FFT.   
+A interpolation value is provided by Bobject[t]. (-_N_/2 <= t <= _N_/2 + _N_%2)   
+
+See Example 16.   
+
+## 5.2 Real Fourier transform
+Class PSPLINE::Rfft has a result of real FFT, and makes a PSPLINE::Bspline object.   
+
+FFT = PSPLINE::Rfft.new([_xlist_])
+
+- _xlist_   
+_x1_,...,_xN_   
+
+Bobject = FFT.spline(_j_)
+
+- _j_   
+Degree of the polynominal.(_j_ = 2m-1)   
+
+Bobject is a 1 variable 2 dimension period function, it refers interpolation of FFT.   
+A interpolation value is provided by Bobject[t]. (-_N_/2 <= t <= _N_/2 + _N_%2)   
+
+See Example 17.   
 
 ## Development
 
