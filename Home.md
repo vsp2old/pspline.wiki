@@ -309,7 +309,8 @@ A interpolation value is provided by Bobject[t]. (-_N_/2 <= t <= _N_/2 + _N_%2)
 See Example 17.   
 
 ## 5.3 Line integration
-The Bspline object expresses a curve in the M dimension space. Therefore I calculate a line integral along this curve. I assume an integrand f(_x1_,...,_xm_). Bobject = PSPLINE::Bspline([_xylist_],_n_,_j_,_s_) is provided.   
+The Bspline object expresses a curve in the M dimension space. Therefore I calculate a line integral along this curve. I assume an integrand f(_x1_,...,_xm_).   
+Bobject = PSPLINE::Bspline([_xylist_],_n_,_j_,_s_) is provided.   
 Sint = Bobject.line\_integral(_proc_,_xlist_) is the integrated Bspline object.   
 
 - _proc_   
