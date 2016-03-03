@@ -308,6 +308,18 @@ A interpolation value is provided by Bobject[t]. (-_N_/2 <= t <= _N_/2 + _N_%2)
 
 See Example 17.   
 
+## 5.3 Line integration
+The Bspline object expresses a curve in the M dimension space. Therefore I calculate a line integral along this curve. I assume an integrand f(_x1_,...,_xm_). Bobject = PSPLINE::Bspline([_xylist_],_n_,_j_,_s_) is provided.   
+Sint = Bobject.line\_integral(_proc_,_xlist_) is the integrated Bspline object.   
+
+- _proc_   
+Proc object.   
+lambda{|_x1_,...,_xm_| f(_x1_,...,_xm_)}  or  proc{|_x1_,...,_xm_| f(_x1_,...,_xm_)}   
+- _xlist_
+parameter list [_x1_,...,_xn_] same as _xylist_.   
+
+See Example 18.   
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
