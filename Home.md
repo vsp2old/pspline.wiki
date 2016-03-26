@@ -274,7 +274,9 @@ See Examples.
 FFT(Fast Fourier Transform) is a discrete periodic function. Therefore I interpolate it.
 Class PSPLINE::Cfft has a result of complex FFT, and makes a PSPLINE::Bspline object.   
 
-FFT = PSPLINE::Cfft.new([_plist_])
+FFT = PSPLINE::Cfft.new([_plist_])   
+or   
+FFT = [_plist_].fft_complex_forward
 
 - _plist_   
 [_x1,y1_],...,[_xN,yN_]   
@@ -293,7 +295,9 @@ See Example 16.
 ## 5.2 Real Fourier transform
 Class PSPLINE::Rfft has a result of real FFT, and makes a PSPLINE::Bspline object.   
 
-FFT = PSPLINE::Rfft.new([_xlist_])
+FFT = PSPLINE::Rfft.new([_xlist_])   
+or   
+FFT = [_xlist_].fft_real_forward
 
 - _xlist_   
 _x1_,...,_xN_   

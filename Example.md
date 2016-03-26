@@ -453,24 +453,24 @@ require 'pspline'
 include PSPLINE
 puts "# complex FFT data points"
 XY = [ [0, 1],[0, 1],[0, 1],[1, 0,],[1, 0,],[1, 0],[1, 0],[0, 1],[0, 1],[0, 1] ]
-fs = Cfft.new(XY)
+fs = XY.fft_complex_forward
 fs.real.each {|x| printf("% .2f ", x) }
 puts
-fs.imag.each {|y| printf("% .2f ", y) }
+fs.image.each {|y| printf("% .2f ", y) }
 puts
-printf "Real :"
+printf " Real:"
 -5.upto(5) {|t|
 	w = fs[t]
 	printf "% .2f ", w[0]
 }
 puts
-printf "Imag :"
+printf "Image:"
 -5.upto(5) {|t|
 	w = fs[t]
 	printf "% .2f ", w[1]
 }
 puts
-bs = fs.spline(1)
+bs = fs.spline order:1
 vv = fs.axis
 puts "# Interpolation points"
 s = bs.plot(vv, 4) do |a, b|
@@ -489,22 +489,22 @@ require 'pspline'
 include PSPLINE
 printf "# real FFT data points\n"
 X = [ 0, 0, 0, 1, 1, 1, 1, 0, 0, 0 ]
-fs = Rfft.new(X);
-fs.real.each {|x| printf("% .2f ", x) }
+fs = X.fft_real_forward
+fs.each {|x| printf("% .2f ", x) }
 puts
-printf "Real :"
+printf " Real:"
 -5.upto(5) {|t|
 	w = fs[t]
 	printf "% .2f ", w[0]
 }
 puts
-printf "Imag :"
+printf "Image:"
 -5.upto(5) {|t|
 	w = fs[t]
 	printf "% .2f ", w[1]
 }
 puts
-bs = fs.spline(3)
+bs = fs.spline order:3
 vv = fs.axis
 puts "# Interpolation points"
 s = bs.plot(vv, 4) do |a, b|
