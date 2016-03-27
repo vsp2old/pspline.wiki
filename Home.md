@@ -325,6 +325,11 @@ parameter list [_x1_,...,_xn_] same as _xylist_.
 
 See Example 18.   
 
+## 5.4 Multiple Bspline
+If Bspline B1,B2 is interpolation of function f(x),g(y), I can consider H = B1 \* B2 to be h(x,y) = f(x) * G(y). H is Pspline of 2 variables.   
+
+See Exsample 19.   
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
